@@ -113,3 +113,43 @@ ul.index .summary { display: block; color: var(--muted); font-size: 0.875rem; }
 
 img { max-width: 100%; }
 code { font-family: var(--font-mono); font-size: 0.875em; }
+
+details.past { margin: 24px 0; }
+details.past > summary { cursor: pointer; color: var(--muted); font-size: 0.875rem; font-weight: 600; }
+details.past > summary:hover { color: var(--ink); }
+details.past ul.index li { color: var(--ink-2); }
+
+.sheet { margin: 24px 0 32px; font-size: 0.875rem; }
+.sheet h3 { font-size: 0.875rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin: 20px 0 6px; }
+.sheet table { margin: 0; font-size: 0.8125rem; }
+.sheet th, .sheet td { padding: 3px 8px 3px 0; }
+.sheet td { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.sheet tbody th { font-weight: 600; }
+
+.sheet-fields { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 8px 0 12px; }
+.sheet-fields div { display: flex; gap: 6px; align-items: baseline; }
+.sheet-fields dt { color: var(--muted); }
+.sheet-fields dd { margin: 0; min-width: 2em; border-bottom: 1px solid var(--line); }
+
+.sheet-top { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: flex-start; }
+.sheet-top table { width: auto; }
+.sheet-chars td:nth-child(3), .sheet-chars td:nth-child(4),
+.sheet-chars td:nth-child(7), .sheet-chars td:nth-child(8) { color: var(--muted); }
+.sheet-chars th:nth-child(5) { padding-left: 16px; }
+
+.sheet-conditions { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 0; color: var(--failed); }
+
+.sheet-skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 20px; }
+.sheet-skills-col th { font-weight: 400; }
+.sheet-skills-col td { text-align: right; padding-right: 0; padding-left: 6px; }
+.sheet-skills-col td:nth-child(3), .sheet-skills-col td:nth-child(4) { color: var(--muted); font-size: 0.75rem; }
+.sheet-skills-col tr.at-base { color: var(--muted); }
+.sheet-skills-col .base { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--muted); }
+
+.sheet-combat .nums { font-family: var(--font-mono); color: var(--muted); }
+.sheet-combat td:first-child, .sheet-combat td:nth-child(2) { font-family: var(--font-sans); }
+
+@media (max-width: 640px) {
+  .sheet-skills { grid-template-columns: 1fr; }
+  .sheet-combat { display: block; overflow-x: auto; }
+}
