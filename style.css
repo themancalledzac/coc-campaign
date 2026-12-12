@@ -153,3 +153,7 @@ details.past ul.index li { color: var(--ink-2); }
   .sheet-skills { grid-template-columns: 1fr; }
   .sheet-combat { display: block; overflow-x: auto; }
 }
+
+table.gear { table-layout: fixed; }
+table.gear th:nth-child(1) { width: 15%; }
+table.gear th:nth-child(2) { width: 30%; }
