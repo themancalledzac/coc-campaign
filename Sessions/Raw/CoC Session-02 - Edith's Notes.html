@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CoC Session-02 - Edith's Notes · Call of Cthulhu</title>
-<link rel="stylesheet" href="../../style.css?v=df0ad6d4">
+<link rel="stylesheet" href="../../style.css?v=3d072233">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
 </head>
 <body>
-<header><nav><a href="../../index.html">Summary</a><a href="../../What%20We%20Know.html">What We Know</a><a href="../../Timeline.html">Timeline</a><a href="../../Sessions/index.html" class="active">Sessions</a><a href="../../Investigators/index.html">Investigators</a><a href="../../NPCs/index.html">NPCs</a><a href="../../Locations/index.html">Locations</a><a href="../../Lore/index.html">Lore</a><a href="../../Items/index.html">Items</a><a href="../../Mysteries/index.html">Mysteries</a><a href="../../Gear/index.html">Gear</a><a href="../../Questions.html">Questions</a><a href="../../Previous/index.html">Previous</a></nav></header>
+<header><nav><a href="../../index.html">Summary</a><a href="../../What%20We%20Know.html">What We Know</a><a href="../../Timeline.html">Timeline</a><a href="../../Sessions/index.html" class="active">Sessions</a><a href="../../Investigators/index.html">Investigators</a><a href="../../NPCs/index.html">NPCs</a><a href="../../Locations/index.html">Locations</a><a href="../../Lore/index.html">Lore</a><a href="../../Items/index.html">Items</a><a href="../../Mysteries/index.html">Mysteries</a><a href="../../Gear/index.html">Gear</a><a href="../../Questions.html">Questions</a><a href="../../Previous/index.html">Previous</a><button type="button" class="theme-toggle" aria-label="Toggle light or dark theme"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></nav></header>
 <main>
 <h1>CoC Session-02 - Edith's Notes</h1>
 <table class="props"><tr><th>Session</th><td><a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">CoC Session-02 - Puno and the Andes</a></td></tr><tr><th>Author</th><td>Edith's player</td></tr></table>
@@ -130,6 +131,20 @@ He received the telegrams. <a href="../../Investigators/Chesterfield.html">Chest
 </ul>
 <footer class="backlinks"><h2>Links</h2><ul><li><a href="../../NPCs/Augustus%20Larkin.html">Augustus Larkin</a></li><li><a href="../../Mysteries/Augustus%20Larkin's%20Illness.html">Augustus Larkin's Illness</a></li><li><a href="../../Investigators/Chesterfield.html">Chesterfield</a></li><li><a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">CoC Session-02 - Puno and the Andes</a></li><li><a href="../../Previous/NPCs/Domingo.html">Domingo</a></li><li><a href="../../Previous/NPCs/Jose.html">Jose</a></li><li><a href="../../Previous/NPCs/Julio.html">Julio</a></li><li><a href="../../Previous/NPCs/Louis%20De%20Mendoza.html">Louis De Mendoza</a></li><li><a href="../../Previous/Lore/Machu%20Kunna.html">Machu Kunna</a></li><li><a href="../../Previous/NPCs/Nara.html">Nara</a></li><li><a href="../../Previous/NPCs/Petronila%20Coopetina.html">Petronila Coopetina</a></li><li><a href="../../Previous/NPCs/Professor%20Sanchez.html">Professor Sanchez</a></li><li><a href="../../Previous/NPCs/Puno%20Priest.html">Puno Priest</a></li><li><a href="../../Previous/Items/Sanchez's%20Note.html">Sanchez's Note</a></li><li><a href="../../Previous/Lore/Suu-Ka.html">Suu-Ka</a></li><li><a href="../../Investigators/Thadeus%20Seagrave.html">Thadeus Seagrave</a></li><li><a href="../../Previous/Lore/The%20Pyramid%20Story.html">The Pyramid Story</a></li><li><a href="../../Timeline.html">Timeline</a></li></ul></footer>
 </main>
+<script>
+(() => {
+  const root = document.documentElement;
+  const button = document.querySelector('.theme-toggle');
+  if (!button) return;
+  const label = () => button.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  label();
+  button.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+    label();
+  });
+})();
+</script>
 
 </body>
 </html>
