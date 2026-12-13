@@ -183,6 +183,9 @@ details.past { margin: 24px 0; }
 details.past > summary { cursor: pointer; color: var(--muted); font-size: 0.875rem; font-weight: 600; }
 details.past > summary:hover { color: var(--ink); }
 details.past ul.index li { color: var(--ink-2); }
+details.fold > summary { cursor: pointer; list-style-position: outside; }
+details.fold > summary > h3 { display: inline; color: var(--muted); }
+details.fold[open] > summary > h3 { color: var(--ink); }
 
 .sheet, .sheet-head { font-size: 0.875rem; }
 .sheet { margin: 24px 0 32px; }
