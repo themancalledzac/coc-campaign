@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Call of Cthulhu - Summary · Call of Cthulhu</title>
-<link rel="stylesheet" href="style.css?v=dad44bca">
+<link rel="stylesheet" href="style.css?v=df0ad6d4">
 </head>
 <body class="wide">
 <header><nav><a href="index.html" class="active">Summary</a><a href="What%20We%20Know.html">What We Know</a><a href="Timeline.html">Timeline</a><a href="Sessions/index.html">Sessions</a><a href="Investigators/index.html">Investigators</a><a href="NPCs/index.html">NPCs</a><a href="Locations/index.html">Locations</a><a href="Lore/index.html">Lore</a><a href="Items/index.html">Items</a><a href="Mysteries/index.html">Mysteries</a><a href="Gear/index.html">Gear</a><a href="Questions.html">Questions</a><a href="Previous/index.html">Previous</a></nav></header>
@@ -17,26 +17,48 @@
 <div class="sections">
 <section>
 <h2 id="story-so-far">Story so far</h2>
+<div class="sub sub-3">
 <h3 id="peru-1921">Peru, 1921</h3>
+<div class="sub sub-4">
 <h4 id="the-job">The job</h4>
 <p><a href="NPCs/Augustus%20Larkin.html">Augustus Larkin</a> hired the party in <a href="Previous/Locations/Lima.html">Lima</a> to find <a href="Previous/Locations/The%20Lost%20Temple.html">The Lost Temple</a> near <a href="Previous/Locations/Puno.html">Puno</a>. &quot;Jesse Hughs&quot; turned out to be Jackson, an author who exposes death cults.</p>
+</div>
+<div class="sub sub-4">
 <h4 id="the-kharisiri">The kharisiri</h4>
 <p>A student was killed beside a <a href="Previous/Items/Gold%20Bar.html">gold rod</a>, Larkin was sick and rotten-smelling, and the <a href="Lore/Kharisiri.html">Kharisiri</a> of local stories turned out to be real.</p>
+</div>
+<div class="sub sub-4">
 <h4 id="the-temple">The temple</h4>
 <p>The party followed two of them to a half-buried pyramid, and <a href="Investigators/Thadeus%20Seagrave.html">Thad</a> put the rod back into the gold seal under it. The kharisiri crumbled.</p>
+</div>
+<div class="sub sub-4">
 <h4 id="louis-and-larkin-die">Louis and Larkin die</h4>
 <p><a href="Investigators/Chesterfield.html">Chesterfield</a> shot Larkin&#39;s assistant <a href="Previous/NPCs/Louis%20De%20Mendoza.html">Louis De Mendoza</a>, who fell to ash, and Larkin, who thanked Thad and died. The party blew up the entrance. Jackson wondered why the kharisiri could suddenly talk.</p>
+</div>
+</div>
+<div class="sub sub-3">
 <h3 id="new-york-1925">New York, 1925</h3>
+<div class="sub sub-4">
 <h4 id="four-years-on">Four years on</h4>
 <p>The investigators went home for four years. Jackson wrote &quot;The Hungry Dead&quot;, kept digging into Larkin and spent time in Africa.</p>
+</div>
+<div class="sub sub-4">
 <h4 id="15-january-jackson-is-dead">15 January: Jackson is dead</h4>
 <p>On 15 January 1925 Jackson called the party to the <a href="Locations/Hotel%20Chelsea.html">Hotel Chelsea</a>. They found three <a href="NPCs/Masked%20Attackers.html">masked men</a> in his room and Jackson dead. The men escaped in a black roadster.</p>
+</div>
+<div class="sub sub-4">
 <h4 id="15-january-the-police-and-cowles">15 January: the police and Cowles</h4>
 <p><a href="NPCs/Martin%20Poole.html">Lt. Poole</a> linked the mark to murders that put <a href="NPCs/Hilton%20Adams.html">Hilton Adams</a> on death row. The party caught <a href="NPCs/Anthony%20Cowles.html">Professor Cowles</a> after his lecture at <a href="Locations/NYU.html">NYU</a>, then moved together into the <a href="Locations/Plaza%20Hotel.html">Plaza Hotel</a>.</p>
+</div>
+<div class="sub sub-4">
 <h4 id="16-january-the-notes-and-the-will">16 January: the notes and the will</h4>
 <p>The next day Jackson&#39;s editor, <a href="NPCs/Jonah%20Kensington.html">Jonah Kensington</a>, gave them <a href="Items/Jackson's%20Notes.html">his notes</a>: he believed the main Carlyle members were alive, and his last notes were frightened. His lawyer, <a href="NPCs/Carlton%20Ramsey.html">Carlton Ramsey</a>, read <a href="Items/Jackson's%20Will.html">the will</a>, which funds the three of them to keep investigating.</p>
+</div>
+<div class="sub sub-4">
 <h4 id="16-january-the-reporter-and-the-symbol">16 January: the reporter and the symbol</h4>
 <p>A Times reporter, <a href="NPCs/Rebecca%20Shosenburg.html">Rebecca Shosenburg</a>, thinks Adams was framed, maybe by <a href="NPCs/Captain%20Robson.html">Captain Robson</a>. <a href="NPCs/Mordicai%20Lemming.html">Dr. Lemming</a> said the symbol is supposed to be a mouth. The funeral is next.</p>
+</div>
+</div>
 </section>
 <section>
 <h2 id="sessions">Sessions</h2>
@@ -72,24 +94,63 @@
 <script>
 (() => {
   const mq = matchMedia('(min-width: 1400px)');
-  const grids = [...document.querySelectorAll('body.wide .sections')].map(el => ({ el, kids: [...el.children] }));
   const column = () => Object.assign(document.createElement('div'), { className: 'col' });
-  function pack({ el, kids }) {
-    el.replaceChildren(...kids);
-    if (!mq.matches) return;
-    const heights = kids.map(k => k.offsetHeight);
-    const out = [];
-    let run = null;
-    kids.forEach((k, i) => {
-      if (k.classList.contains('span')) { out.push(k); run = null; return; }
-      if (!run) { run = { cols: [column(), column()], h: [0, 0] }; out.push(...run.cols); }
-      const c = run.h[1] < run.h[0] ? 1 : 0;
-      run.cols[c].append(k);
-      run.h[c] += heights[i];
+  const grids = [...document.querySelectorAll('body.wide .sections')].map(el => ({
+    el,
+    kids: [...el.children].map(k => ({ k, inner: [...k.childNodes], span: k.classList.contains('span') })),
+  }));
+  function fill(slots, items, heights) {
+    const h = [0, 0];
+    items.forEach((item, i) => {
+      const c = h[1] < h[0] ? 1 : 0;
+      slots[c].append(item);
+      h[c] += heights[i];
     });
+  }
+  const blocks = el => [...el.children].filter(c => c.classList.contains('sub'));
+  function split(sec, alone) {
+    if (sec.classList.contains('table') || (!alone && sec.offsetHeight <= innerHeight * 0.6)) return;
+    let subs = blocks(sec);
+    while (subs.length === 1) subs = blocks(subs[0]);
+    if (subs.length < 2) return;
+    const cols = [column(), column()];
+    const box = Object.assign(document.createElement('div'), { className: 'split-cols' });
+    box.append(...cols);
+    subs[0].before(box);
+    cols[0].append(...subs);
+    undo.push(() => box.replaceWith(...subs));
+    sec.classList.add('span', 'split');
+    fill(cols, subs, subs.map(s => s.offsetHeight));
+  }
+  const undo = [];
+  function pack({ el, kids }) {
+    kids.forEach(({ k, inner, span }) => {
+      k.replaceChildren(...inner);
+      k.classList.toggle('span', span);
+      k.classList.remove('split');
+    });
+    el.replaceChildren(...kids.map(({ k }) => k));
+    if (!mq.matches) return;
+    kids.forEach(({ k }) => split(k));
+    const half = k => k && !k.classList.contains('span');
+    kids.forEach(({ k }, i) => {
+      if (half(k) && !half(kids[i - 1]?.k) && !half(kids[i + 1]?.k)) split(k, true);
+    });
+    const heights = new Map(kids.map(({ k }) => [k, k.offsetHeight]));
+    const out = [];
+    const runs = [];
+    kids.forEach(({ k }) => {
+      if (k.classList.contains('span')) { out.push(k); runs.push(null); return; }
+      if (!runs.at(-1)) { runs.push({ cols: [column(), column()], items: [] }); out.push(...runs.at(-1).cols); }
+      runs.at(-1).items.push(k);
+    });
+    runs.filter(Boolean).forEach(r => fill(r.cols, r.items, r.items.map(k => heights.get(k))));
     el.replaceChildren(...out);
   }
-  const packAll = () => grids.forEach(pack);
+  const packAll = () => {
+    undo.splice(0).forEach(f => f());
+    grids.forEach(pack);
+  };
   let width = innerWidth;
   let frame = 0;
   packAll();

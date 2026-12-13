@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Is in Carlyle's Safe · Call of Cthulhu</title>
-<link rel="stylesheet" href="../style.css?v=dad44bca">
+<link rel="stylesheet" href="../style.css?v=df0ad6d4">
 </head>
 <body class="wide">
 <header><nav><a href="../index.html">Summary</a><a href="../What%20We%20Know.html">What We Know</a><a href="../Timeline.html">Timeline</a><a href="../Sessions/index.html">Sessions</a><a href="../Investigators/index.html">Investigators</a><a href="../NPCs/index.html">NPCs</a><a href="../Locations/index.html">Locations</a><a href="../Lore/index.html">Lore</a><a href="../Items/index.html">Items</a><a href="../Mysteries/index.html" class="active">Mysteries</a><a href="../Gear/index.html">Gear</a><a href="../Questions.html">Questions</a><a href="../Previous/index.html">Previous</a></nav></header>
@@ -16,18 +16,22 @@
 <div class="sections">
 <section>
 <h2 id="clues">Clues</h2>
+<div class="sub sub-3">
 <h3 id="the-line-in-jackson39s-notes">The line in Jackson&#39;s notes</h3>
 <ul>
 <li>The line is in <a href="../Items/Jackson's%20Notes.html">Jackson&#39;s patchy notes</a> of 24 September 1924. <span class="src">(<a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
 <li>The handout of those notes is dated 16 December 1924, London. <span class="src">(<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
 <li>The full line: &quot;Many threads beginning... Unraveled. The books are in Carlyle&#39;s safe... Did he use them? He must have known&quot;. <span class="src">(<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
 </ul>
+</div>
+<div class="sub sub-3">
 <h3 id="carlyle">Carlyle</h3>
 <ul>
 <li>The same notes: &quot;too big, too gastly, these dreams, like Carlyles&quot;. <span class="src">(<a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
 <li>Jackson thought the main members of the <a href="../Lore/Carlyle%20Expedition.html">Carlyle Expedition</a> were likely alive. <span class="src">(<a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
 </ul>
 <div class="callout callout-success"><div class="callout-title">Resolution</div><p>Not solved yet.</p>
+</div>
 </div>
 </section>
 <section>
@@ -42,24 +46,63 @@
 <script>
 (() => {
   const mq = matchMedia('(min-width: 1400px)');
-  const grids = [...document.querySelectorAll('body.wide .sections')].map(el => ({ el, kids: [...el.children] }));
   const column = () => Object.assign(document.createElement('div'), { className: 'col' });
-  function pack({ el, kids }) {
-    el.replaceChildren(...kids);
-    if (!mq.matches) return;
-    const heights = kids.map(k => k.offsetHeight);
-    const out = [];
-    let run = null;
-    kids.forEach((k, i) => {
-      if (k.classList.contains('span')) { out.push(k); run = null; return; }
-      if (!run) { run = { cols: [column(), column()], h: [0, 0] }; out.push(...run.cols); }
-      const c = run.h[1] < run.h[0] ? 1 : 0;
-      run.cols[c].append(k);
-      run.h[c] += heights[i];
+  const grids = [...document.querySelectorAll('body.wide .sections')].map(el => ({
+    el,
+    kids: [...el.children].map(k => ({ k, inner: [...k.childNodes], span: k.classList.contains('span') })),
+  }));
+  function fill(slots, items, heights) {
+    const h = [0, 0];
+    items.forEach((item, i) => {
+      const c = h[1] < h[0] ? 1 : 0;
+      slots[c].append(item);
+      h[c] += heights[i];
     });
+  }
+  const blocks = el => [...el.children].filter(c => c.classList.contains('sub'));
+  function split(sec, alone) {
+    if (sec.classList.contains('table') || (!alone && sec.offsetHeight <= innerHeight * 0.6)) return;
+    let subs = blocks(sec);
+    while (subs.length === 1) subs = blocks(subs[0]);
+    if (subs.length < 2) return;
+    const cols = [column(), column()];
+    const box = Object.assign(document.createElement('div'), { className: 'split-cols' });
+    box.append(...cols);
+    subs[0].before(box);
+    cols[0].append(...subs);
+    undo.push(() => box.replaceWith(...subs));
+    sec.classList.add('span', 'split');
+    fill(cols, subs, subs.map(s => s.offsetHeight));
+  }
+  const undo = [];
+  function pack({ el, kids }) {
+    kids.forEach(({ k, inner, span }) => {
+      k.replaceChildren(...inner);
+      k.classList.toggle('span', span);
+      k.classList.remove('split');
+    });
+    el.replaceChildren(...kids.map(({ k }) => k));
+    if (!mq.matches) return;
+    kids.forEach(({ k }) => split(k));
+    const half = k => k && !k.classList.contains('span');
+    kids.forEach(({ k }, i) => {
+      if (half(k) && !half(kids[i - 1]?.k) && !half(kids[i + 1]?.k)) split(k, true);
+    });
+    const heights = new Map(kids.map(({ k }) => [k, k.offsetHeight]));
+    const out = [];
+    const runs = [];
+    kids.forEach(({ k }) => {
+      if (k.classList.contains('span')) { out.push(k); runs.push(null); return; }
+      if (!runs.at(-1)) { runs.push({ cols: [column(), column()], items: [] }); out.push(...runs.at(-1).cols); }
+      runs.at(-1).items.push(k);
+    });
+    runs.filter(Boolean).forEach(r => fill(r.cols, r.items, r.items.map(k => heights.get(k))));
     el.replaceChildren(...out);
   }
-  const packAll = () => grids.forEach(pack);
+  const packAll = () => {
+    undo.splice(0).forEach(f => f());
+    grids.forEach(pack);
+  };
   let width = innerWidth;
   let frame = 0;
   packAll();
