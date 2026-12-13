@@ -157,3 +157,13 @@ details.past ul.index li { color: var(--ink-2); }
 table.gear { table-layout: fixed; }
 table.gear th:nth-child(1) { width: 15%; }
 table.gear th:nth-child(2) { width: 30%; }
+
+@media (min-width: 1400px) {
+  body.wide nav, body.wide main { max-width: 125rem; padding-left: 40px; padding-right: 40px; }
+  body.wide .sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; align-items: start; }
+  body.wide .sections > section { min-width: 0; }
+  body.wide .sections > section.span { grid-column: 1 / -1; }
+  body.wide ul.index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  body.wide .sections > section:not(.span) ul.index { display: block; }
+  body.wide .sheet { max-width: 72rem; }
+}
