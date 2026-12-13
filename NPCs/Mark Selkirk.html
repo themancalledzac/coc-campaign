@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mark Selkirk · Call of Cthulhu</title>
-<link rel="stylesheet" href="../style.css?v=a1697214">
+<link rel="stylesheet" href="../style.css?v=430f3c02">
 </head>
 <body class="wide">
 <header><nav><a href="../index.html">Summary</a><a href="../What%20We%20Know.html">What We Know</a><a href="../Timeline.html">Timeline</a><a href="../Sessions/index.html">Sessions</a><a href="../Investigators/index.html">Investigators</a><a href="../NPCs/index.html" class="active">NPCs</a><a href="../Locations/index.html">Locations</a><a href="../Lore/index.html">Lore</a><a href="../Items/index.html">Items</a><a href="../Mysteries/index.html">Mysteries</a><a href="../Gear/index.html">Gear</a><a href="../Questions.html">Questions</a><a href="../Previous/index.html">Previous</a></nav></header>
@@ -17,12 +17,12 @@
 <section>
 <h2 id="what-we-know">What we know</h2>
 <ul>
-<li>Lt. Mark Selkirk of the King&#39;s African Rifles. Led the men who found the remains of the expedition. (<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</li>
-<li>Jackson&#39;s notes on the interview run 21 pages. He is also on Jackson&#39;s list of people questioned. (<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</li>
-<li>The bodies were remarkably undecayed for how long they must have lain in the open, &quot;almost as if decay itself wouldn&#39;t come near the place.&quot; (<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</li>
-<li>The victims were torn apart, as if by animals. Asked what animal pulls its prey apart like that, he had no answer: &quot;Unimaginable. Inexplicable.&quot; (<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</li>
-<li>Equivocal about the Nandi tribesmen&#39;s part in the killings: &quot;Might have had something to do with it, maybe.&quot; Gave the impression the charges of political insurrection against the ringleaders were trumped up: &quot;Hardly the first time that&#39;s happened&quot;. (<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</li>
-<li>Couldn&#39;t confirm whether any caucasians were clearly part of the remains his team found. This contradicts his statement at the inquest. (<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</li>
+<li>Lt. Mark Selkirk of the King&#39;s African Rifles. Led the men who found the remains of the expedition. <span class="src">(<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
+<li>Jackson&#39;s notes on the interview run 21 pages. He is also on Jackson&#39;s list of people questioned. <span class="src">(<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
+<li>The bodies were remarkably undecayed for how long they must have lain in the open, &quot;almost as if decay itself wouldn&#39;t come near the place.&quot; <span class="src">(<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
+<li>The victims were torn apart, as if by animals. Asked what animal pulls its prey apart like that, he had no answer: &quot;Unimaginable. Inexplicable.&quot; <span class="src">(<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
+<li>Equivocal about the Nandi tribesmen&#39;s part in the killings: &quot;Might have had something to do with it, maybe.&quot; Gave the impression the charges of political insurrection against the ringleaders were trumped up: &quot;Hardly the first time that&#39;s happened&quot;. <span class="src">(<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
+<li>Couldn&#39;t confirm whether any caucasians were clearly part of the remains his team found. This contradicts his statement at the inquest. <span class="src">(<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
 </ul>
 </section>
 <section>
@@ -46,5 +46,38 @@
 </div>
 <footer class="backlinks"><h2>Linked from</h2><ul><li><a href="../Lore/Carlyle%20Expedition.html">Carlyle Expedition</a></li><li><a href="../Sessions/Raw/CoC%20Session-05%20-%20Edith's%20Notes.html">CoC Session-05 - Edith's Notes</a></li><li><a href="../NPCs/Jackson%20Elias.html">Jackson Elias</a></li><li><a href="../Items/Jackson's%20Notes.html">Jackson's Notes</a></li><li><a href="../Mysteries/What%20Happened%20to%20the%20Carlyle%20Expedition.html">What Happened to the Carlyle Expedition</a></li><li><a href="../What%20We%20Know.html">What We Know</a></li></ul></footer>
 </main>
+<script>
+(() => {
+  const mq = matchMedia('(min-width: 1400px)');
+  const grids = [...document.querySelectorAll('body.wide .sections')].map(el => ({ el, kids: [...el.children] }));
+  const column = () => Object.assign(document.createElement('div'), { className: 'col' });
+  function pack({ el, kids }) {
+    el.replaceChildren(...kids);
+    if (!mq.matches) return;
+    const heights = kids.map(k => k.offsetHeight);
+    const out = [];
+    let run = null;
+    kids.forEach((k, i) => {
+      if (k.classList.contains('span')) { out.push(k); run = null; return; }
+      if (!run) { run = { cols: [column(), column()], h: [0, 0] }; out.push(...run.cols); }
+      const c = run.h[1] < run.h[0] ? 1 : 0;
+      run.cols[c].append(k);
+      run.h[c] += heights[i];
+    });
+    el.replaceChildren(...out);
+  }
+  const packAll = () => grids.forEach(pack);
+  let width = innerWidth;
+  let frame = 0;
+  packAll();
+  addEventListener('load', packAll);
+  addEventListener('resize', () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(packAll);
+  });
+})();
+</script>
 </body>
 </html>

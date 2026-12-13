@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cowles's Lecture Notes · Call of Cthulhu</title>
-<link rel="stylesheet" href="../style.css?v=a1697214">
+<link rel="stylesheet" href="../style.css?v=430f3c02">
 </head>
 <body class="wide">
 <header><nav><a href="../index.html">Summary</a><a href="../What%20We%20Know.html">What We Know</a><a href="../Timeline.html">Timeline</a><a href="../Sessions/index.html">Sessions</a><a href="../Investigators/index.html">Investigators</a><a href="../NPCs/index.html">NPCs</a><a href="../Locations/index.html">Locations</a><a href="../Lore/index.html">Lore</a><a href="../Items/index.html" class="active">Items</a><a href="../Mysteries/index.html">Mysteries</a><a href="../Gear/index.html">Gear</a><a href="../Questions.html">Questions</a><a href="../Previous/index.html">Previous</a></nav></header>
@@ -17,9 +17,9 @@
 <section>
 <h2 id="description">Description</h2>
 <ul>
-<li>Rough notes about his lecture, on some slides. (<a href="../Sessions/CoC%20Session-04%20-%20New%20York.html">S04</a>)</li>
-<li>About ancient cults. Mentions the Sand Bat, &quot;father of bats&quot;. (<a href="../Sessions/CoC%20Session-04%20-%20New%20York.html">S04</a>)</li>
-<li>Printed label: &quot;Carlyle Papers America #15: Summary of Prof. Cowles&#39; Lecture&quot;. Four points: (<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-04%20-%20New%20York.html">S04</a>)<ul>
+<li>Rough notes about his lecture, on some slides. <span class="src">(<a href="../Sessions/CoC%20Session-04%20-%20New%20York.html">S04</a>)</span></li>
+<li>About ancient cults. Mentions the Sand Bat, &quot;father of bats&quot;. <span class="src">(<a href="../Sessions/CoC%20Session-04%20-%20New%20York.html">S04</a>)</span></li>
+<li>Printed label: &quot;Carlyle Papers America #15: Summary of Prof. Cowles&#39; Lecture&quot;. Four points: <span class="src">(<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-04%20-%20New%20York.html">S04</a>)</span><ul>
 <li>One: an Aboriginal bat cult, once known across Australia. Its god was the Father of All Bats. Followers made human sacrifices so he would appear to them and conquer all men. Victims ran a gauntlet of clubs set with poisoned bat teeth, and went mad before they died. Cult leaders could reputedly take the form of bat-winged snakes to steal sacrifices. Cowles thinks the cult went dormant or extinct hundreds of years ago.</li>
 <li>Two: an Aboriginal song cycle about a place in the west of Australia where enormous beings, &quot;not at all like men&quot;, built great sleeping walls and dug great caves. Living winds blew them down and destroyed their camp. That opened the way for the Father of All Bats, who came into the land and grew strong.</li>
 <li>Three: four overexposed glass slides of men beside huge, eroded, dressed stone blocks in sand, some with dim carvings. The discoverer, Arthur MacWhirr of Port Hedland, Australia, kept a diary recording Aboriginal attacks on his party. He records victims dying from hundreds of small punctures, like the bat cult. Cowles did not bring the diary.</li>
@@ -31,8 +31,8 @@
 <section>
 <h2 id="significance">Significance</h2>
 <ul>
-<li>Show some similarities with the cults <a href="../NPCs/Jackson%20Elias.html">Jackson</a> was looking into. (<a href="../Sessions/CoC%20Session-04%20-%20New%20York.html">S04</a>)</li>
-<li>The bat cult is why Cowles got interested in Jackson&#39;s books about present-day cults. (<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-04%20-%20New%20York.html">S04</a>)</li>
+<li>Show some similarities with the cults <a href="../NPCs/Jackson%20Elias.html">Jackson</a> was looking into. <span class="src">(<a href="../Sessions/CoC%20Session-04%20-%20New%20York.html">S04</a>)</span></li>
+<li>The bat cult is why Cowles got interested in Jackson&#39;s books about present-day cults. <span class="src">(<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-04%20-%20New%20York.html">S04</a>)</span></li>
 </ul>
 </section>
 <section>
@@ -50,5 +50,38 @@
 </div>
 <footer class="backlinks"><h2>Linked from</h2><ul><li><a href="../NPCs/Anthony%20Cowles.html">Anthony Cowles</a></li><li><a href="../Sessions/Raw/CoC%20Session-04%20-%20Edith's%20Notes.html">CoC Session-04 - Edith's Notes</a></li><li><a href="../Sessions/CoC%20Session-04%20-%20New%20York.html">CoC Session-04 - New York</a></li><li><a href="../Sessions/Raw/CoC%20Session-04%20-%20Raw.html">CoC Session-04 - Raw</a></li><li><a href="../Questions.html">Questions</a></li><li><a href="../What%20We%20Know.html">What We Know</a></li></ul></footer>
 </main>
+<script>
+(() => {
+  const mq = matchMedia('(min-width: 1400px)');
+  const grids = [...document.querySelectorAll('body.wide .sections')].map(el => ({ el, kids: [...el.children] }));
+  const column = () => Object.assign(document.createElement('div'), { className: 'col' });
+  function pack({ el, kids }) {
+    el.replaceChildren(...kids);
+    if (!mq.matches) return;
+    const heights = kids.map(k => k.offsetHeight);
+    const out = [];
+    let run = null;
+    kids.forEach((k, i) => {
+      if (k.classList.contains('span')) { out.push(k); run = null; return; }
+      if (!run) { run = { cols: [column(), column()], h: [0, 0] }; out.push(...run.cols); }
+      const c = run.h[1] < run.h[0] ? 1 : 0;
+      run.cols[c].append(k);
+      run.h[c] += heights[i];
+    });
+    el.replaceChildren(...out);
+  }
+  const packAll = () => grids.forEach(pack);
+  let width = innerWidth;
+  let frame = 0;
+  packAll();
+  addEventListener('load', packAll);
+  addEventListener('resize', () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(packAll);
+  });
+})();
+</script>
 </body>
 </html>

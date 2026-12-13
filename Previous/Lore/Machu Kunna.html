@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Machu Kunna · Call of Cthulhu</title>
-<link rel="stylesheet" href="../../style.css?v=a1697214">
+<link rel="stylesheet" href="../../style.css?v=430f3c02">
 </head>
 <body class="wide">
 <header><nav><a href="../../index.html">Summary</a><a href="../../What%20We%20Know.html">What We Know</a><a href="../../Timeline.html">Timeline</a><a href="../../Sessions/index.html">Sessions</a><a href="../../Investigators/index.html">Investigators</a><a href="../../NPCs/index.html">NPCs</a><a href="../../Locations/index.html">Locations</a><a href="../../Lore/index.html">Lore</a><a href="../../Items/index.html">Items</a><a href="../../Mysteries/index.html">Mysteries</a><a href="../../Gear/index.html">Gear</a><a href="../../Questions.html">Questions</a><a href="../../Previous/index.html" class="active">Previous</a></nav></header>
@@ -17,17 +17,17 @@
 <section>
 <h2 id="history">History</h2>
 <ul>
-<li>A local story, told by <a href="../../Previous/NPCs/Nara.html">Nara</a>. (<a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">S02</a>)</li>
+<li>A local story, told by <a href="../../Previous/NPCs/Nara.html">Nara</a>. <span class="src">(<a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">S02</a>)</span></li>
 </ul>
 </section>
 <section>
 <h2 id="what-we-know">What we know</h2>
 <ul>
-<li><p>Creatures made from bones, repenting for past sins. (<a href="../../Previous/NPCs/Nara.html">Nara</a>) (<a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">S02</a>)</p>
+<li><p>Creatures made from bones, repenting for past sins. (<a href="../../Previous/NPCs/Nara.html">Nara</a>) <span class="src">(<a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">S02</a>)</span></p>
 </li>
-<li><p>They don&#39;t usually attack. If one comes at you looking for food, leave some food and get away, or you&#39;ll have bad luck. (<a href="../../Previous/NPCs/Nara.html">Nara</a>) (<a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">S02</a>)</p>
+<li><p>They don&#39;t usually attack. If one comes at you looking for food, leave some food and get away, or you&#39;ll have bad luck. (<a href="../../Previous/NPCs/Nara.html">Nara</a>) <span class="src">(<a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">S02</a>)</span></p>
 </li>
-<li><p>Edith&#39;s notes spell it &quot;macchu puna&quot;: creatures made of bones that bring bad luck and disease. Appease them by leaving food. (<a href="../../Sessions/Raw/CoC%20Session-02%20-%20Edith's%20Notes.html">S02, Edith</a>)</p>
+<li><p>Edith&#39;s notes spell it &quot;macchu puna&quot;: creatures made of bones that bring bad luck and disease. Appease them by leaving food. <span class="src">(<a href="../../Sessions/Raw/CoC%20Session-02%20-%20Edith's%20Notes.html">S02, Edith</a>)</span></p>
 </li>
 </ul>
 </section>
@@ -60,5 +60,38 @@
 </div>
 <footer class="backlinks"><h2>Linked from</h2><ul><li><a href="../../Sessions/Raw/CoC%20Session-02%20-%20Edith's%20Notes.html">CoC Session-02 - Edith's Notes</a></li><li><a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">CoC Session-02 - Puno and the Andes</a></li><li><a href="../../Sessions/Raw/CoC%20Session-02%20-%20Raw.html">CoC Session-02 - Raw</a></li><li><a href="../../Previous/NPCs/Nara.html">Nara</a></li><li><a href="../../Questions.html">Questions</a></li><li><a href="../../Previous/Lore/Suu-Ka.html">Suu-Ka</a></li></ul></footer>
 </main>
+<script>
+(() => {
+  const mq = matchMedia('(min-width: 1400px)');
+  const grids = [...document.querySelectorAll('body.wide .sections')].map(el => ({ el, kids: [...el.children] }));
+  const column = () => Object.assign(document.createElement('div'), { className: 'col' });
+  function pack({ el, kids }) {
+    el.replaceChildren(...kids);
+    if (!mq.matches) return;
+    const heights = kids.map(k => k.offsetHeight);
+    const out = [];
+    let run = null;
+    kids.forEach((k, i) => {
+      if (k.classList.contains('span')) { out.push(k); run = null; return; }
+      if (!run) { run = { cols: [column(), column()], h: [0, 0] }; out.push(...run.cols); }
+      const c = run.h[1] < run.h[0] ? 1 : 0;
+      run.cols[c].append(k);
+      run.h[c] += heights[i];
+    });
+    el.replaceChildren(...out);
+  }
+  const packAll = () => grids.forEach(pack);
+  let width = innerWidth;
+  let frame = 0;
+  packAll();
+  addEventListener('load', packAll);
+  addEventListener('resize', () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(packAll);
+  });
+})();
+</script>
 </body>
 </html>

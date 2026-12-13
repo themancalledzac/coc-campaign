@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puno Priest · Call of Cthulhu</title>
-<link rel="stylesheet" href="../../style.css?v=a1697214">
+<link rel="stylesheet" href="../../style.css?v=430f3c02">
 </head>
 <body class="wide">
 <header><nav><a href="../../index.html">Summary</a><a href="../../What%20We%20Know.html">What We Know</a><a href="../../Timeline.html">Timeline</a><a href="../../Sessions/index.html">Sessions</a><a href="../../Investigators/index.html">Investigators</a><a href="../../NPCs/index.html">NPCs</a><a href="../../Locations/index.html">Locations</a><a href="../../Lore/index.html">Lore</a><a href="../../Items/index.html">Items</a><a href="../../Mysteries/index.html">Mysteries</a><a href="../../Gear/index.html">Gear</a><a href="../../Questions.html">Questions</a><a href="../../Previous/index.html" class="active">Previous</a></nav></header>
@@ -17,10 +17,10 @@
 <section>
 <h2 id="what-we-know">What we know</h2>
 <ul>
-<li>&quot;as long as you have faith, you&#39;ll be fine. all they are are storeis... IGNORE SUPERSTITIOUS PEOPLE&quot; (<a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">S02</a>)</li>
-<li>Anything from when the Spanish arrived would have gone to the Basilica or the new Museum. (<a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">S02</a>)</li>
-<li>Sold Edith 4 Saint Christopher amulets, one for each of the party. (<a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">S02</a>)</li>
-<li>Said that if they have faith, they will be safe. (<a href="../../Sessions/Raw/CoC%20Session-02%20-%20Edith's%20Notes.html">S02, Edith</a>)</li>
+<li>&quot;as long as you have faith, you&#39;ll be fine. all they are are storeis... IGNORE SUPERSTITIOUS PEOPLE&quot; <span class="src">(<a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">S02</a>)</span></li>
+<li>Anything from when the Spanish arrived would have gone to the Basilica or the new Museum. <span class="src">(<a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">S02</a>)</span></li>
+<li>Sold Edith 4 Saint Christopher amulets, one for each of the party. <span class="src">(<a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">S02</a>)</span></li>
+<li>Said that if they have faith, they will be safe. <span class="src">(<a href="../../Sessions/Raw/CoC%20Session-02%20-%20Edith's%20Notes.html">S02, Edith</a>)</span></li>
 </ul>
 </section>
 <section>
@@ -38,5 +38,38 @@
 </div>
 <footer class="backlinks"><h2>Linked from</h2><ul><li><a href="../../Sessions/Raw/CoC%20Session-02%20-%20Edith's%20Notes.html">CoC Session-02 - Edith's Notes</a></li><li><a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">CoC Session-02 - Puno and the Andes</a></li><li><a href="../../Previous/Locations/Puno.html">Puno</a></li></ul></footer>
 </main>
+<script>
+(() => {
+  const mq = matchMedia('(min-width: 1400px)');
+  const grids = [...document.querySelectorAll('body.wide .sections')].map(el => ({ el, kids: [...el.children] }));
+  const column = () => Object.assign(document.createElement('div'), { className: 'col' });
+  function pack({ el, kids }) {
+    el.replaceChildren(...kids);
+    if (!mq.matches) return;
+    const heights = kids.map(k => k.offsetHeight);
+    const out = [];
+    let run = null;
+    kids.forEach((k, i) => {
+      if (k.classList.contains('span')) { out.push(k); run = null; return; }
+      if (!run) { run = { cols: [column(), column()], h: [0, 0] }; out.push(...run.cols); }
+      const c = run.h[1] < run.h[0] ? 1 : 0;
+      run.cols[c].append(k);
+      run.h[c] += heights[i];
+    });
+    el.replaceChildren(...out);
+  }
+  const packAll = () => grids.forEach(pack);
+  let width = innerWidth;
+  let frame = 0;
+  packAll();
+  addEventListener('load', packAll);
+  addEventListener('resize', () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(packAll);
+  });
+})();
+</script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lima · Call of Cthulhu</title>
-<link rel="stylesheet" href="../../style.css?v=a1697214">
+<link rel="stylesheet" href="../../style.css?v=430f3c02">
 </head>
 <body class="wide">
 <header><nav><a href="../../index.html">Summary</a><a href="../../What%20We%20Know.html">What We Know</a><a href="../../Timeline.html">Timeline</a><a href="../../Sessions/index.html">Sessions</a><a href="../../Investigators/index.html">Investigators</a><a href="../../NPCs/index.html">NPCs</a><a href="../../Locations/index.html">Locations</a><a href="../../Lore/index.html">Lore</a><a href="../../Items/index.html">Items</a><a href="../../Mysteries/index.html">Mysteries</a><a href="../../Gear/index.html">Gear</a><a href="../../Questions.html">Questions</a><a href="../../Previous/index.html" class="active">Previous</a></nav></header>
@@ -18,9 +18,9 @@
 <h2 id="description">Description</h2>
 <ul>
 <li>The party met Larkin at the <a href="../../Previous/Locations/Bar%20Cordano.html">bar Cardano</a>: small and narrow, tables split by green curtains.</li>
-<li>The party stayed at the <a href="../../Previous/Locations/Hotel%20Mori.html">Hotel Mori</a>. (<a href="../../Sessions/Raw/CoC%20Session-01%20-%20Edith's%20Notes.html">S01, Edith</a>)</li>
-<li>Cosmopolitan for a smaller city. Eclectic, with colonial architecture and a modern feel. Lots of people out and about. (<a href="../../Sessions/Raw/CoC%20Session-01%20-%20Edith's%20Notes.html">S01, Edith</a>)</li>
-<li>Late summer in March: not too hot or humid, a light breeze. (<a href="../../Sessions/Raw/CoC%20Session-01%20-%20Edith's%20Notes.html">S01, Edith</a>)</li>
+<li>The party stayed at the <a href="../../Previous/Locations/Hotel%20Mori.html">Hotel Mori</a>. <span class="src">(<a href="../../Sessions/Raw/CoC%20Session-01%20-%20Edith's%20Notes.html">S01, Edith</a>)</span></li>
+<li>Cosmopolitan for a smaller city. Eclectic, with colonial architecture and a modern feel. Lots of people out and about. <span class="src">(<a href="../../Sessions/Raw/CoC%20Session-01%20-%20Edith's%20Notes.html">S01, Edith</a>)</span></li>
+<li>Late summer in March: not too hot or humid, a light breeze. <span class="src">(<a href="../../Sessions/Raw/CoC%20Session-01%20-%20Edith's%20Notes.html">S01, Edith</a>)</span></li>
 <li>Larkin stays at <a href="../../Previous/Locations/Hotel%20Espana.html">Hotel España</a>.</li>
 <li>Has <a href="../../Previous/Locations/Lima%20University.html">Lima University</a>.</li>
 <li>Steamer to Moyiendo (Mollendo), then train to <a href="../../Previous/Locations/Puno.html">Puno</a>.</li>
@@ -37,5 +37,38 @@
 </div>
 <footer class="backlinks"><h2>Linked from</h2><ul><li><a href="../../index.html">Call of Cthulhu - Summary</a></li><li><a href="../../Sessions/Raw/CoC%20Session-01%20-%20Edith's%20Notes.html">CoC Session-01 - Edith's Notes</a></li><li><a href="../../Sessions/Raw/CoC%20Session-01%20-%20Raw.html">CoC Session-01 - Raw</a></li><li><a href="../../Sessions/Raw/CoC%20Session-03%20-%20Edith's%20Notes.html">CoC Session-03 - Edith's Notes</a></li><li><a href="../../Sessions/Raw/CoC%20Session-03%20-%20Raw.html">CoC Session-03 - Raw</a></li><li><a href="../../Sessions/CoC%20Session-03%20-%20The%20Temple.html">CoC Session-03 - The Temple</a></li><li><a href="../../Timeline.html">Timeline</a></li><li><a href="../../What%20We%20Know.html">What We Know</a></li></ul></footer>
 </main>
+<script>
+(() => {
+  const mq = matchMedia('(min-width: 1400px)');
+  const grids = [...document.querySelectorAll('body.wide .sections')].map(el => ({ el, kids: [...el.children] }));
+  const column = () => Object.assign(document.createElement('div'), { className: 'col' });
+  function pack({ el, kids }) {
+    el.replaceChildren(...kids);
+    if (!mq.matches) return;
+    const heights = kids.map(k => k.offsetHeight);
+    const out = [];
+    let run = null;
+    kids.forEach((k, i) => {
+      if (k.classList.contains('span')) { out.push(k); run = null; return; }
+      if (!run) { run = { cols: [column(), column()], h: [0, 0] }; out.push(...run.cols); }
+      const c = run.h[1] < run.h[0] ? 1 : 0;
+      run.cols[c].append(k);
+      run.h[c] += heights[i];
+    });
+    el.replaceChildren(...out);
+  }
+  const packAll = () => grids.forEach(pack);
+  let width = innerWidth;
+  let frame = 0;
+  packAll();
+  addEventListener('load', packAll);
+  addEventListener('resize', () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(packAll);
+  });
+})();
+</script>
 </body>
 </html>

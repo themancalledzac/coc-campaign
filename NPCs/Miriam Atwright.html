@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miriam Atwright · Call of Cthulhu</title>
-<link rel="stylesheet" href="../style.css?v=a1697214">
+<link rel="stylesheet" href="../style.css?v=430f3c02">
 </head>
 <body class="wide">
 <header><nav><a href="../index.html">Summary</a><a href="../What%20We%20Know.html">What We Know</a><a href="../Timeline.html">Timeline</a><a href="../Sessions/index.html">Sessions</a><a href="../Investigators/index.html">Investigators</a><a href="../NPCs/index.html" class="active">NPCs</a><a href="../Locations/index.html">Locations</a><a href="../Lore/index.html">Lore</a><a href="../Items/index.html">Items</a><a href="../Mysteries/index.html">Mysteries</a><a href="../Gear/index.html">Gear</a><a href="../Questions.html">Questions</a><a href="../Previous/index.html">Previous</a></nav></header>
@@ -17,13 +17,13 @@
 <section>
 <h2 id="what-we-know">What we know</h2>
 <ul>
-<li>Jackson had talked to her at Harvard before. She often helped him with books about folklore from other cultures. (<a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</li>
-<li>Kensington named her when asked who the &quot;Librarian&quot; is. (<a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</li>
-<li>Jackson&#39;s letter of 16 December 1924: &quot;The librarian always has the answer if they don&#39;t gut her like a fish.&quot; A skull and crossbones is drawn next to it. (<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</li>
-<li>She wrote to Jackson on 7 November 1924, on Harry Elkins Widener Memorial Library paper, signed &quot;Miriam Atwright, Harvard University Library&quot;. The book he asked about &quot;is no longer in our collection&quot;. The information may be in other volumes there. &quot;If you will contact me upon arrival, I will be most happy to further assist you.&quot; (<span class="missing">handout</span>)</li>
-<li>She sent it to Jackson care of Prospero House Publishers, 253 Lexington Avenue. The envelope was torn open. (<span class="missing">handout</span>)</li>
-<li>The party&#39;s to-do list has her as &quot;Harvard -&gt; Librarian Miriam Atwright&quot;. (<a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</li>
-<li>Her letter of 7 November 1924 was among Jackson&#39;s materials at <a href="../NPCs/Carlton%20Ramsey.html">Carlton Ramsey</a>&#39;s office. (<a href="../Sessions/Raw/CoC%20Session-05%20-%20Edith's%20Notes.html">S05, Edith</a>)</li>
+<li>Jackson had talked to her at Harvard before. She often helped him with books about folklore from other cultures. <span class="src">(<a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
+<li>Kensington named her when asked who the &quot;Librarian&quot; is. <span class="src">(<a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
+<li>Jackson&#39;s letter of 16 December 1924: &quot;The librarian always has the answer if they don&#39;t gut her like a fish.&quot; A skull and crossbones is drawn next to it. <span class="src">(<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
+<li>She wrote to Jackson on 7 November 1924, on Harry Elkins Widener Memorial Library paper, signed &quot;Miriam Atwright, Harvard University Library&quot;. The book he asked about &quot;is no longer in our collection&quot;. The information may be in other volumes there. &quot;If you will contact me upon arrival, I will be most happy to further assist you.&quot; <span class="src">(<span class="missing">handout</span>)</span></li>
+<li>She sent it to Jackson care of Prospero House Publishers, 253 Lexington Avenue. The envelope was torn open. <span class="src">(<span class="missing">handout</span>)</span></li>
+<li>The party&#39;s to-do list has her as &quot;Harvard -&gt; Librarian Miriam Atwright&quot;. <span class="src">(<a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
+<li>Her letter of 7 November 1924 was among Jackson&#39;s materials at <a href="../NPCs/Carlton%20Ramsey.html">Carlton Ramsey</a>&#39;s office. <span class="src">(<a href="../Sessions/Raw/CoC%20Session-05%20-%20Edith's%20Notes.html">S05, Edith</a>)</span></li>
 </ul>
 </section>
 <section>
@@ -47,5 +47,38 @@
 </div>
 <footer class="backlinks"><h2>Linked from</h2><ul><li><a href="../NPCs/Carlton%20Ramsey.html">Carlton Ramsey</a></li><li><a href="../Sessions/Raw/CoC%20Session-05%20-%20Edith's%20Notes.html">CoC Session-05 - Edith's Notes</a></li><li><a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">CoC Session-05 - New York</a></li><li><a href="../Sessions/Raw/CoC%20Session-05%20-%20Raw.html">CoC Session-05 - Raw</a></li><li><a href="../NPCs/Jackson%20Elias.html">Jackson Elias</a></li><li><a href="../NPCs/Jonah%20Kensington.html">Jonah Kensington</a></li><li><a href="../Timeline.html">Timeline</a></li><li><a href="../What%20We%20Know.html">What We Know</a></li></ul></footer>
 </main>
+<script>
+(() => {
+  const mq = matchMedia('(min-width: 1400px)');
+  const grids = [...document.querySelectorAll('body.wide .sections')].map(el => ({ el, kids: [...el.children] }));
+  const column = () => Object.assign(document.createElement('div'), { className: 'col' });
+  function pack({ el, kids }) {
+    el.replaceChildren(...kids);
+    if (!mq.matches) return;
+    const heights = kids.map(k => k.offsetHeight);
+    const out = [];
+    let run = null;
+    kids.forEach((k, i) => {
+      if (k.classList.contains('span')) { out.push(k); run = null; return; }
+      if (!run) { run = { cols: [column(), column()], h: [0, 0] }; out.push(...run.cols); }
+      const c = run.h[1] < run.h[0] ? 1 : 0;
+      run.cols[c].append(k);
+      run.h[c] += heights[i];
+    });
+    el.replaceChildren(...out);
+  }
+  const packAll = () => grids.forEach(pack);
+  let width = innerWidth;
+  let frame = 0;
+  packAll();
+  addEventListener('load', packAll);
+  addEventListener('resize', () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(packAll);
+  });
+})();
+</script>
 </body>
 </html>

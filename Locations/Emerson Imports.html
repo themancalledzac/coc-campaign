@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emerson Imports · Call of Cthulhu</title>
-<link rel="stylesheet" href="../style.css?v=a1697214">
+<link rel="stylesheet" href="../style.css?v=430f3c02">
 </head>
 <body class="wide">
 <header><nav><a href="../index.html">Summary</a><a href="../What%20We%20Know.html">What We Know</a><a href="../Timeline.html">Timeline</a><a href="../Sessions/index.html">Sessions</a><a href="../Investigators/index.html">Investigators</a><a href="../NPCs/index.html">NPCs</a><a href="../Locations/index.html" class="active">Locations</a><a href="../Lore/index.html">Lore</a><a href="../Items/index.html">Items</a><a href="../Mysteries/index.html">Mysteries</a><a href="../Gear/index.html">Gear</a><a href="../Questions.html">Questions</a><a href="../Previous/index.html">Previous</a></nav></header>
@@ -17,14 +17,14 @@
 <section>
 <h2 id="description">Description</h2>
 <ul>
-<li>648 West 47th Street, New York. Telephone HA 6-3900. (<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</li>
-<li>The card shows a globe with America, Europe and Africa, and sailing ships, barrels and crates. (<span class="missing">handout</span>)</li>
+<li>648 West 47th Street, New York. Telephone HA 6-3900. <span class="src">(<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
+<li>The card shows a globe with America, Europe and Africa, and sailing ships, barrels and crates. <span class="src">(<span class="missing">handout</span>)</span></li>
 </ul>
 </section>
 <section>
 <h2 id="people-here">People here</h2>
 <ul>
-<li><a href="../NPCs/Silas%20N'Kwane.html">Silas</a>: &quot;Silas N&#39;Kwane&quot; is handwritten on the back of the card. (<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</li>
+<li><a href="../NPCs/Silas%20N'Kwane.html">Silas</a>: &quot;Silas N&#39;Kwane&quot; is handwritten on the back of the card. <span class="src">(<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
 </ul>
 </section>
 <section>
@@ -36,5 +36,38 @@
 </div>
 <footer class="backlinks"><h2>Linked from</h2><ul><li><a href="../NPCs/Carlton%20Ramsey.html">Carlton Ramsey</a></li><li><a href="../Sessions/Raw/CoC%20Session-05%20-%20Edith's%20Notes.html">CoC Session-05 - Edith's Notes</a></li><li><a href="../NPCs/Silas%20N'Kwane.html">Silas N'Kwane</a></li><li><a href="../What%20We%20Know.html">What We Know</a></li></ul></footer>
 </main>
+<script>
+(() => {
+  const mq = matchMedia('(min-width: 1400px)');
+  const grids = [...document.querySelectorAll('body.wide .sections')].map(el => ({ el, kids: [...el.children] }));
+  const column = () => Object.assign(document.createElement('div'), { className: 'col' });
+  function pack({ el, kids }) {
+    el.replaceChildren(...kids);
+    if (!mq.matches) return;
+    const heights = kids.map(k => k.offsetHeight);
+    const out = [];
+    let run = null;
+    kids.forEach((k, i) => {
+      if (k.classList.contains('span')) { out.push(k); run = null; return; }
+      if (!run) { run = { cols: [column(), column()], h: [0, 0] }; out.push(...run.cols); }
+      const c = run.h[1] < run.h[0] ? 1 : 0;
+      run.cols[c].append(k);
+      run.h[c] += heights[i];
+    });
+    el.replaceChildren(...out);
+  }
+  const packAll = () => grids.forEach(pack);
+  let width = innerWidth;
+  let frame = 0;
+  packAll();
+  addEventListener('load', packAll);
+  addEventListener('resize', () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(packAll);
+  });
+})();
+</script>
 </body>
 </html>

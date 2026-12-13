@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Silas N'Kwane · Call of Cthulhu</title>
-<link rel="stylesheet" href="../style.css?v=a1697214">
+<link rel="stylesheet" href="../style.css?v=430f3c02">
 </head>
 <body class="wide">
 <header><nav><a href="../index.html">Summary</a><a href="../What%20We%20Know.html">What We Know</a><a href="../Timeline.html">Timeline</a><a href="../Sessions/index.html">Sessions</a><a href="../Investigators/index.html">Investigators</a><a href="../NPCs/index.html" class="active">NPCs</a><a href="../Locations/index.html">Locations</a><a href="../Lore/index.html">Lore</a><a href="../Items/index.html">Items</a><a href="../Mysteries/index.html">Mysteries</a><a href="../Gear/index.html">Gear</a><a href="../Questions.html">Questions</a><a href="../Previous/index.html">Previous</a></nav></header>
@@ -17,11 +17,11 @@
 <section>
 <h2 id="what-we-know">What we know</h2>
 <ul>
-<li>Owns a Juju house, an African import store in Harlem. (<a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</li>
-<li>His name is on the back of one of the cards the party was given earlier. (<a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</li>
-<li>Full name Silas N&#39;Kwane. It is handwritten in blue ink on the back of the <a href="../Locations/Emerson%20Imports.html">Emerson Imports</a> card that <a href="../NPCs/Carlton%20Ramsey.html">Carlton Ramsey</a> gave the party. (<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</li>
-<li>Lemming hasn&#39;t been to the shop himself; he has things picked up and sent to him. (<a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</li>
-<li>Runs the Juju House in Harlem. Shares interesting artifacts with Lemming. (<a href="../Sessions/Raw/CoC%20Session-05%20-%20Edith's%20Notes.html">S05, Edith</a>)</li>
+<li>Owns a Juju house, an African import store in Harlem. <span class="src">(<a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
+<li>His name is on the back of one of the cards the party was given earlier. <span class="src">(<a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
+<li>Full name Silas N&#39;Kwane. It is handwritten in blue ink on the back of the <a href="../Locations/Emerson%20Imports.html">Emerson Imports</a> card that <a href="../NPCs/Carlton%20Ramsey.html">Carlton Ramsey</a> gave the party. <span class="src">(<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
+<li>Lemming hasn&#39;t been to the shop himself; he has things picked up and sent to him. <span class="src">(<a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
+<li>Runs the Juju House in Harlem. Shares interesting artifacts with Lemming. <span class="src">(<a href="../Sessions/Raw/CoC%20Session-05%20-%20Edith's%20Notes.html">S05, Edith</a>)</span></li>
 </ul>
 </section>
 <section>
@@ -40,5 +40,38 @@
 </div>
 <footer class="backlinks"><h2>Linked from</h2><ul><li><a href="../NPCs/Carlton%20Ramsey.html">Carlton Ramsey</a></li><li><a href="../Sessions/Raw/CoC%20Session-05%20-%20Edith's%20Notes.html">CoC Session-05 - Edith's Notes</a></li><li><a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">CoC Session-05 - New York</a></li><li><a href="../Sessions/Raw/CoC%20Session-05%20-%20Raw.html">CoC Session-05 - Raw</a></li><li><a href="../Locations/Emerson%20Imports.html">Emerson Imports</a></li><li><a href="../NPCs/Mordicai%20Lemming.html">Mordicai Lemming</a></li><li><a href="../Locations/New%20York.html">New York</a></li><li><a href="../What%20We%20Know.html">What We Know</a></li></ul></footer>
 </main>
+<script>
+(() => {
+  const mq = matchMedia('(min-width: 1400px)');
+  const grids = [...document.querySelectorAll('body.wide .sections')].map(el => ({ el, kids: [...el.children] }));
+  const column = () => Object.assign(document.createElement('div'), { className: 'col' });
+  function pack({ el, kids }) {
+    el.replaceChildren(...kids);
+    if (!mq.matches) return;
+    const heights = kids.map(k => k.offsetHeight);
+    const out = [];
+    let run = null;
+    kids.forEach((k, i) => {
+      if (k.classList.contains('span')) { out.push(k); run = null; return; }
+      if (!run) { run = { cols: [column(), column()], h: [0, 0] }; out.push(...run.cols); }
+      const c = run.h[1] < run.h[0] ? 1 : 0;
+      run.cols[c].append(k);
+      run.h[c] += heights[i];
+    });
+    el.replaceChildren(...out);
+  }
+  const packAll = () => grids.forEach(pack);
+  let width = innerWidth;
+  let frame = 0;
+  packAll();
+  addEventListener('load', packAll);
+  addEventListener('resize', () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(packAll);
+  });
+})();
+</script>
 </body>
 </html>

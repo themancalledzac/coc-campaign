@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where Are the Two Kharisiri Going · Call of Cthulhu</title>
-<link rel="stylesheet" href="../../style.css?v=a1697214">
+<link rel="stylesheet" href="../../style.css?v=430f3c02">
 </head>
 <body class="wide">
 <header><nav><a href="../../index.html">Summary</a><a href="../../What%20We%20Know.html">What We Know</a><a href="../../Timeline.html">Timeline</a><a href="../../Sessions/index.html">Sessions</a><a href="../../Investigators/index.html">Investigators</a><a href="../../NPCs/index.html">NPCs</a><a href="../../Locations/index.html">Locations</a><a href="../../Lore/index.html">Lore</a><a href="../../Items/index.html">Items</a><a href="../../Mysteries/index.html">Mysteries</a><a href="../../Gear/index.html">Gear</a><a href="../../Questions.html">Questions</a><a href="../../Previous/index.html" class="active">Previous</a></nav></header>
@@ -17,9 +17,9 @@
 <section>
 <h2 id="clues">Clues</h2>
 <ul>
-<li>They attacked <a href="../../Previous/NPCs/Julio.html">Julio</a> and his son, then moved off quickly through the grass, not on the road. (<a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">S02</a>)</li>
-<li>They move in almost a bee-line, ignoring natural paths, and don&#39;t seem to stop to sleep. (<a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">S02</a>)</li>
-<li>Thad and Chesterfield took a compass bearing on their last sighting. The party knows their tracks. (<a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">S02</a>)</li>
+<li>They attacked <a href="../../Previous/NPCs/Julio.html">Julio</a> and his son, then moved off quickly through the grass, not on the road. <span class="src">(<a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">S02</a>)</span></li>
+<li>They move in almost a bee-line, ignoring natural paths, and don&#39;t seem to stop to sleep. <span class="src">(<a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">S02</a>)</span></li>
+<li>Thad and Chesterfield took a compass bearing on their last sighting. The party knows their tracks. <span class="src">(<a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">S02</a>)</span></li>
 </ul>
 </section>
 <section>
@@ -27,7 +27,7 @@
 <ul>
 <li>They are heading for the temple, the same way the party is going. (Guess.)</li>
 </ul>
-<div class="callout callout-success"><div class="callout-title">Resolution</div><p>To the temple. They crawled up the pyramid, went down into the tunnels, and were found motionless on reed mats in the chamber under it. One turned to dust when struck. (<a href="../../Sessions/CoC%20Session-03%20-%20The%20Temple.html">S03</a>)</p>
+<div class="callout callout-success"><div class="callout-title">Resolution</div><p>To the temple. They crawled up the pyramid, went down into the tunnels, and were found motionless on reed mats in the chamber under it. One turned to dust when struck. <span class="src">(<a href="../../Sessions/CoC%20Session-03%20-%20The%20Temple.html">S03</a>)</span></p>
 </div>
 </section>
 <section>
@@ -40,5 +40,38 @@
 </div>
 <footer class="backlinks"><h2>Linked from</h2><ul><li><a href="../../Sessions/CoC%20Session-02%20-%20Puno%20and%20the%20Andes.html">CoC Session-02 - Puno and the Andes</a></li><li><a href="../../Sessions/CoC%20Session-03%20-%20The%20Temple.html">CoC Session-03 - The Temple</a></li><li><a href="../../Lore/Kharisiri.html">Kharisiri</a></li></ul></footer>
 </main>
+<script>
+(() => {
+  const mq = matchMedia('(min-width: 1400px)');
+  const grids = [...document.querySelectorAll('body.wide .sections')].map(el => ({ el, kids: [...el.children] }));
+  const column = () => Object.assign(document.createElement('div'), { className: 'col' });
+  function pack({ el, kids }) {
+    el.replaceChildren(...kids);
+    if (!mq.matches) return;
+    const heights = kids.map(k => k.offsetHeight);
+    const out = [];
+    let run = null;
+    kids.forEach((k, i) => {
+      if (k.classList.contains('span')) { out.push(k); run = null; return; }
+      if (!run) { run = { cols: [column(), column()], h: [0, 0] }; out.push(...run.cols); }
+      const c = run.h[1] < run.h[0] ? 1 : 0;
+      run.cols[c].append(k);
+      run.h[c] += heights[i];
+    });
+    el.replaceChildren(...out);
+  }
+  const packAll = () => grids.forEach(pack);
+  let width = innerWidth;
+  let frame = 0;
+  packAll();
+  addEventListener('load', packAll);
+  addEventListener('resize', () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(packAll);
+  });
+})();
+</script>
 </body>
 </html>

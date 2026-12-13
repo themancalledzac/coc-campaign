@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carlyle Clippings · Call of Cthulhu</title>
-<link rel="stylesheet" href="../style.css?v=a1697214">
+<link rel="stylesheet" href="../style.css?v=430f3c02">
 </head>
 <body class="wide">
 <header><nav><a href="../index.html">Summary</a><a href="../What%20We%20Know.html">What We Know</a><a href="../Timeline.html">Timeline</a><a href="../Sessions/index.html">Sessions</a><a href="../Investigators/index.html">Investigators</a><a href="../NPCs/index.html">NPCs</a><a href="../Locations/index.html">Locations</a><a href="../Lore/index.html">Lore</a><a href="../Items/index.html" class="active">Items</a><a href="../Mysteries/index.html">Mysteries</a><a href="../Gear/index.html">Gear</a><a href="../Questions.html">Questions</a><a href="../Previous/index.html">Previous</a></nav></header>
@@ -16,7 +16,7 @@
 <div class="sections">
 <section>
 <h2 id="description">Description</h2>
-<p>Headlines and dates as printed. Years in brackets are not printed on the clipping; they follow from the order of the story. (<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-04%20-%20New%20York.html">S04</a>)</p>
+<p>Headlines and dates as printed. Years in brackets are not printed on the clipping; they follow from the order of the story. <span class="src">(<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-04%20-%20New%20York.html">S04</a>)</span></p>
 <ul>
 <li>&quot;Big Apple Dateline&quot; society page - Saturday, April 4, 1919. Carlyle plans to leave New York &quot;tomorrow&quot; for Egypt, with a female companion.</li>
 <li>&quot;Carlyle Expedition Leaves For England&quot; - Saturday, April 5, 1919. Sails for Southampton on the Imperial Standard, then to the <a href="../Locations/Penhew%20Foundation.html">Penhew Foundation</a> in London, then Cairo.</li>
@@ -32,8 +32,8 @@
 <section>
 <h2 id="significance">Significance</h2>
 <ul>
-<li>Each investigator gathered some. Edith is the one who has them. (<a href="../Sessions/CoC%20Session-04%20-%20New%20York.html">S04</a>)</li>
-<li>No clippings in Jackson&#39;s room stood out to Edith. (<a href="../Sessions/CoC%20Session-04%20-%20New%20York.html">S04</a>)</li>
+<li>Each investigator gathered some. Edith is the one who has them. <span class="src">(<a href="../Sessions/CoC%20Session-04%20-%20New%20York.html">S04</a>)</span></li>
+<li>No clippings in Jackson&#39;s room stood out to Edith. <span class="src">(<a href="../Sessions/CoC%20Session-04%20-%20New%20York.html">S04</a>)</span></li>
 </ul>
 </section>
 <section>
@@ -51,5 +51,38 @@
 </div>
 <footer class="backlinks"><h2>Linked from</h2><ul><li><a href="../NPCs/Aubrey%20Penhew.html">Aubrey Penhew</a></li><li><a href="../Lore/Carlyle%20Expedition.html">Carlyle Expedition</a></li><li><a href="../Sessions/CoC%20Session-04%20-%20New%20York.html">CoC Session-04 - New York</a></li><li><a href="../Sessions/Raw/CoC%20Session-04%20-%20Raw.html">CoC Session-04 - Raw</a></li><li><a href="../Investigators/Edith%20Bailey.html">Edith Bailey</a></li><li><a href="../NPCs/Erica%20Carlyle.html">Erica Carlyle</a></li><li><a href="../NPCs/Hypatia%20Masters.html">Hypatia Masters</a></li><li><a href="../Locations/Penhew%20Foundation.html">Penhew Foundation</a></li><li><a href="../Questions.html">Questions</a></li><li><a href="../NPCs/Robert%20Huston.html">Robert Huston</a></li><li><a href="../NPCs/Roger%20Carlyle.html">Roger Carlyle</a></li><li><a href="../Timeline.html">Timeline</a></li><li><a href="../Mysteries/What%20Happened%20to%20the%20Carlyle%20Expedition.html">What Happened to the Carlyle Expedition</a></li><li><a href="../What%20We%20Know.html">What We Know</a></li></ul></footer>
 </main>
+<script>
+(() => {
+  const mq = matchMedia('(min-width: 1400px)');
+  const grids = [...document.querySelectorAll('body.wide .sections')].map(el => ({ el, kids: [...el.children] }));
+  const column = () => Object.assign(document.createElement('div'), { className: 'col' });
+  function pack({ el, kids }) {
+    el.replaceChildren(...kids);
+    if (!mq.matches) return;
+    const heights = kids.map(k => k.offsetHeight);
+    const out = [];
+    let run = null;
+    kids.forEach((k, i) => {
+      if (k.classList.contains('span')) { out.push(k); run = null; return; }
+      if (!run) { run = { cols: [column(), column()], h: [0, 0] }; out.push(...run.cols); }
+      const c = run.h[1] < run.h[0] ? 1 : 0;
+      run.cols[c].append(k);
+      run.h[c] += heights[i];
+    });
+    el.replaceChildren(...out);
+  }
+  const packAll = () => grids.forEach(pack);
+  let width = innerWidth;
+  let frame = 0;
+  packAll();
+  addEventListener('load', packAll);
+  addEventListener('resize', () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(packAll);
+  });
+})();
+</script>
 </body>
 </html>
