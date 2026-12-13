@@ -146,6 +146,11 @@ th, td { text-align: left; padding: 6px 12px 6px 0; border-bottom: 1px solid var
 thead th { color: var(--muted); font-weight: 600; }
 
 table.props { width: auto; margin: 0 0 24px; }
+
+table.compact { width: auto; }
+table.compact th, table.compact td { padding-right: 28px; white-space: nowrap; }
+table.compact td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+table.compact .of { margin: 0 0.35em; }
 table.props th { color: var(--muted); font-weight: 400; padding-right: 24px; white-space: nowrap; }
 
 .callout {
@@ -192,11 +197,23 @@ details.past ul.index li { color: var(--ink-2); }
 .sheet-fields dt { color: var(--muted); }
 .sheet-fields dd { margin: 0; min-width: 2em; border-bottom: 1px solid var(--line); }
 
-.sheet-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; align-items: start; margin: 0 0 16px; }
+.sheet-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas: "title title" "card chars" "summary chars";
+  gap: 16px 48px;
+  align-items: start;
+  margin: 0 0 16px;
+}
 .sheet-head > * { min-width: 0; }
+.sheet-title { grid-area: title; font-size: 1.75rem; margin: 0 0 8px; }
+.sheet-id { grid-area: card; }
+.sheet-summary { grid-area: summary; }
+.sheet-summary > .callout { margin: 0; }
+.sheet-chars-box { grid-area: chars; }
 .sheet-name { display: flex; gap: 16px; align-items: flex-start; }
-.sheet-name h1 { font-size: 1.75rem; margin: 0; }
-.sheet-name p { margin: 4px 0 0; }
+.sheet-name p { margin: 0 0 4px; }
 .sheet-name .portrait { width: 96px; height: 96px; object-fit: cover; border: 1px solid var(--line); }
 .sheet-who { color: var(--ink-2); }
 .sheet-head .sheet-fields:first-of-type { margin-top: 12px; }
@@ -231,7 +248,7 @@ details.past ul.index li { color: var(--ink-2); }
 .sheet-combat td:first-child, .sheet-combat td:nth-child(2) { font-family: var(--font-sans); }
 
 @media (max-width: 960px) {
-  .sheet-head { grid-template-columns: minmax(0, 1fr); }
+  .sheet-head { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "title" "card" "summary" "chars"; }
   .sheet-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -239,6 +256,10 @@ details.past ul.index li { color: var(--ink-2); }
   .sub { padding-left: 8px; }
   ul, ol { padding-left: 18px; }
   .sheet-skills { grid-template-columns: minmax(0, 1fr); }
+  table.compact { display: block; max-width: 100%; overflow-x: auto; font-size: 0.8125rem; }
+  table.compact th, table.compact td { padding-right: 6px; }
+  table.compact .of { margin: 0 1px; }
+  table.compact td:first-child { white-space: normal; }
   .sheet-chars .long { display: none; }
   .sheet-chars .short { display: inline; }
   .sheet-combat thead { display: none; }
