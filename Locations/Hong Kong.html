@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hong Kong · Call of Cthulhu</title>
+<link rel="stylesheet" href="../style.css?v=3d072233">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+</head>
+<body class="wide">
+<header><nav><a href="../index.html">Summary</a><a href="../What%20We%20Know.html">What We Know</a><a href="../Timeline.html">Timeline</a><a href="../Sessions/index.html">Sessions</a><a href="../Investigators/index.html">Investigators</a><a href="../NPCs/index.html">NPCs</a><a href="../Locations/index.html" class="active">Locations</a><a href="../Lore/index.html">Lore</a><a href="../Items/index.html">Items</a><a href="../Mysteries/index.html">Mysteries</a><a href="../Gear/index.html">Gear</a><a href="../Questions.html">Questions</a><a href="../Previous/index.html">Previous</a><button type="button" class="theme-toggle" aria-label="Toggle light or dark theme"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></nav></header>
+<main>
+<h1 id="hong-kong">Hong Kong</h1>
+<table class="props"><tr><th>Region</th><td>China</td></tr></table>
+<div class="callout callout-abstract"><div class="callout-title">Summary</div><p>The party has not been here. <a href="../NPCs/Jack%20Brady.html">Jack Brady</a> of the <a href="../Lore/Carlyle%20Expedition.html">Carlyle Expedition</a> was seen alive here around 1922, and <a href="../NPCs/Jackson%20Elias.html">Jackson</a> sent a telegram from here in 1924.</p>
+</div>
+<div class="sections">
+<section>
+<h2 id="jack-brady-seen-alive">Jack Brady seen alive</h2>
+<ul>
+<li><a href="../NPCs/Nails%20Nelson.html">&quot;Nails&quot; Nelson</a> says he saw Jack Brady alive in Hong Kong around 1922. <span class="src">(<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
+<li>That was after a court declared the expedition dead. <span class="src">(<span class="missing">handout</span>, <a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
+</ul>
+</section>
+<section>
+<h2 id="jackson39s-telegram">Jackson&#39;s telegram</h2>
+<ul>
+<li>Jackson sent <a href="../NPCs/Jonah%20Kensington.html">Jonah Kensington</a> a telegram from Hong Kong, saying his inquiries were &quot;potential&quot;. <span class="src">(<a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
+<li>It came before the London telegram of about 16 December 1924. <span class="src">(<a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>)</span></li>
+<li>Kensington lists Hong Kong among the places Jackson&#39;s trail ran through. <span class="src">(<a href="../Sessions/Raw/CoC%20Session-05%20-%20Edith's%20Notes.html">S05, Edith</a>)</span></li>
+</ul>
+</section>
+<section>
+<h2 id="history">History</h2>
+<ul>
+<li><a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">S05</a>: Jackson&#39;s notes and Kensington name Hong Kong.</li>
+</ul>
+</section>
+</div>
+<footer class="backlinks"><h2>Links</h2><ul><li><a href="../Sessions/CoC%20Session-05%20-%20New%20York.html">005 - New York</a></li><li><a href="../What%20We%20Know.html">What We Know</a></li></ul></footer>
+</main>
+<script>
+(() => {
+  const root = document.documentElement;
+  const button = document.querySelector('.theme-toggle');
+  if (!button) return;
+  const label = () => button.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  label();
+  button.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+    label();
+  });
+})();
+</script>
+<script>
+(() => {
+  const mq = matchMedia('(min-width: 1400px)');
+  const column = () => Object.assign(document.createElement('div'), { className: 'col' });
+  const grids = [...document.querySelectorAll('body.wide .sections')].map(el => ({
+    el,
+    kids: [...el.children].map(k => ({ k, inner: [...k.childNodes], span: k.classList.contains('span') })),
+  }));
+  function fill(slots, items, heights) {
+    const h = [0, 0];
+    items.forEach((item, i) => {
+      const c = h[1] < h[0] ? 1 : 0;
+      slots[c].append(item);
+      h[c] += heights[i];
+    });
+  }
+  const blocks = el => [...el.children].filter(c => c.classList.contains('sub'));
+  function split(sec, alone) {
+    if (sec.classList.contains('table') || (!alone && sec.offsetHeight <= innerHeight * 0.6)) return;
+    let subs = blocks(sec);
+    while (subs.length === 1) subs = blocks(subs[0]);
+    if (subs.length < 2) return;
+    const cols = [column(), column()];
+    const box = Object.assign(document.createElement('div'), { className: 'split-cols' });
+    box.append(...cols);
+    subs[0].before(box);
+    cols[0].append(...subs);
+    undo.push(() => box.replaceWith(...subs));
+    sec.classList.add('span', 'split');
+    fill(cols, subs, subs.map(s => s.offsetHeight));
+  }
+  const undo = [];
+  function pack({ el, kids }) {
+    kids.forEach(({ k, inner, span }) => {
+      k.replaceChildren(...inner);
+      k.classList.toggle('span', span);
+      k.classList.remove('split');
+    });
+    el.replaceChildren(...kids.map(({ k }) => k));
+    if (!mq.matches) return;
+    kids.forEach(({ k }) => split(k));
+    const half = k => k && !k.classList.contains('span');
+    kids.forEach(({ k }, i) => {
+      if (half(k) && !half(kids[i - 1]?.k) && !half(kids[i + 1]?.k)) split(k, true);
+    });
+    const heights = new Map(kids.map(({ k }) => [k, k.offsetHeight]));
+    const out = [];
+    const runs = [];
+    kids.forEach(({ k }) => {
+      if (k.classList.contains('span')) { out.push(k); runs.push(null); return; }
+      if (!runs.at(-1)) { runs.push({ cols: [column(), column()], items: [] }); out.push(...runs.at(-1).cols); }
+      runs.at(-1).items.push(k);
+    });
+    runs.filter(Boolean).forEach(r => fill(r.cols, r.items, r.items.map(k => heights.get(k))));
+    el.replaceChildren(...out);
+  }
+  const packAll = () => {
+    undo.splice(0).forEach(f => f());
+    grids.forEach(pack);
+  };
+  let width = innerWidth;
+  let frame = 0;
+  packAll();
+  addEventListener('load', packAll);
+  addEventListener('resize', () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(packAll);
+  });
+})();
+</script>
+</body>
+</html>
